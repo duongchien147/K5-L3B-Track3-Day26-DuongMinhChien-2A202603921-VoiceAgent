@@ -11,7 +11,14 @@ import pytest
 from voice_agent.config import load_config
 from voice_agent.prompts import build_system_prompt
 from voice_agent.services import build_llm, build_stt, build_tts, build_vad
-from voice_agent.tools import SEARCH_KNOWLEDGE, knowledge_tool_schema, make_knowledge_handler
+from voice_agent.tools import (
+    GET_CLUB_INFO,
+    SEARCH_KNOWLEDGE,
+    club_tool_schema,
+    knowledge_tool_schema,
+    make_club_handler,
+    make_knowledge_handler,
+)
 
 
 def test_bot_module_imports():
@@ -57,6 +64,42 @@ def test_openai_compatible_base_url(base_env):
     assert "localhost:11434" in str(llm._client.base_url)
 
 
+def test_cartesia_stt_uses_vietnamese_and_configured_model(base_env):
+    from pipecat.transcriptions.language import Language
+
+    cfg = load_config({
+        **base_env, "STT_PROVIDER": "cartesia", "CARTESIA_API_KEY": "ck-test",
+        "STT_MODEL": "ink-whisper",
+    })
+    cfg.validate()
+    stt = build_stt(cfg)
+    assert type(stt).__name__ == "CartesiaSTTService"
+    assert stt._settings.model == "ink-whisper"
+    assert stt._settings.language == Language.VI
+
+
+def test_cartesia_receives_configured_speech_speed(base_env):
+    cfg = load_config({
+        **base_env, "TTS_PROVIDER": "cartesia", "CARTESIA_API_KEY": "ck-test",
+        "TTS_MODEL": "sonic-3.6", "TTS_VOICE": "097283b8-f785-42e2-bbf0-83738e0be65a",
+        "TTS_SPEED": "1.2",
+    })
+    cfg.validate()
+    tts = build_tts(cfg)
+    assert tts._settings.generation_config.speed == 1.2
+
+
+def test_cartesia_speed_outside_provider_range_rejected(base_env):
+    from voice_agent.config import ConfigError
+
+    cfg = load_config({
+        **base_env, "TTS_PROVIDER": "cartesia", "CARTESIA_API_KEY": "ck-test",
+        "TTS_VOICE": "097283b8-f785-42e2-bbf0-83738e0be65a", "TTS_SPEED": "0.3",
+    })
+    with pytest.raises(ConfigError, match="TTS_SPEED.*cartesia"):
+        cfg.validate()
+
+
 def test_tool_registers_on_llm(base_env):
     from voice_agent.knowledge import KnowledgeBase
 
@@ -64,8 +107,11 @@ def test_tool_registers_on_llm(base_env):
     llm = build_llm(cfg, "x")
     kb = KnowledgeBase.from_file(cfg.knowledge_path)
     llm.register_function(SEARCH_KNOWLEDGE, make_knowledge_handler(kb, cfg))
+    llm.register_function(GET_CLUB_INFO, make_club_handler())
     assert llm.has_function(SEARCH_KNOWLEDGE)
+    assert llm.has_function(GET_CLUB_INFO)
     assert knowledge_tool_schema().name == SEARCH_KNOWLEDGE
+    assert club_tool_schema().name == GET_CLUB_INFO
 
 
 async def test_tool_handler_returns_result(base_env):
@@ -90,4 +136,5 @@ def test_system_prompt_enforces_voice_and_grounding(base_env):
     prompt = build_system_prompt(load_config({**base_env, "AGENT_NAME": "Mai"}))
     assert "Mai" in prompt
     assert SEARCH_KNOWLEDGE in prompt
+    assert GET_CLUB_INFO in prompt
     assert "markdown" in prompt

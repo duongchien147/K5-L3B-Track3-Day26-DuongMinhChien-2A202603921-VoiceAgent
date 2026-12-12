@@ -1,0 +1,73 @@
+{
+  "source_url": "https://elitefitness.com.vn/club/",
+  "hotline": "1900 9091",
+  "retrieved_at": "2026-12-12T18:32:33+07:00",
+  "clubs": [
+    {
+      "name": "Elite Active Hồ Gươm",
+      "city": "Hà Nội",
+      "address": "Tầng 5 Hồ Gươm Plaza, 110 Trần Phú, Hà Đông",
+      "phone": "02473055858"
+    },
+    {
+      "name": "Elite Active Long Biên",
+      "city": "Hà Nội",
+      "address": "Tầng 2, tòa N03 Berriver Long Biên, số 390 Nguyễn Văn Cừ",
+      "phone": "02473026696"
+    },
+    {
+      "name": "Elite Fitness Thăng Long",
+      "city": "Hà Nội",
+      "address": "Tầng 3, Toà A Thăng Long Number1, số 1 Đại Lộ Thăng Long, Hà Nội",
+      "phone": "02473066655"
+    },
+    {
+      "name": "Elite Fitness Xuân Thủy",
+      "city": "Hà Nội",
+      "address": "Tầng 4, TTTM The Loop, 241 Xuân Thuỷ-Dịch Vọng Hậu, Cầu Giấy, Hà Nội",
+      "phone": "02437886688"
+    },
+    {
+      "name": "Elite Fitness Phạm Ngọc Thạch",
+      "city": "Hà Nội",
+      "address": "Tầng 7 Vincom Center, số 2 Phạm Ngọc Thạch, Hà Nội",
+      "phone": "02473079898"
+    },
+    {
+      "name": "Elite Fitness Nguyễn Chí Thanh",
+      "city": "Hà Nội",
+      "address": "Tầng 6 ROX Tower 54A Nguyễn Chí Thanh, Hà Nội",
+      "phone": "02473078889"
+    },
+    {
+      "name": "Elite Fitness Bà Triệu",
+      "city": "Hà Nội",
+      "address": "Tầng 6, Tháp C, Vincom Center, 191 Bà Triệu, Hà Nội",
+      "phone": "02439749191"
+    },
+    {
+      "name": "Elite Fitness Xuân Diệu",
+      "city": "Hà Nội",
+      "address": "51 Xuân Diệu, Tây Hồ, Hà Nội",
+      "phone": "02473020888"
+    },
+    {
+      "name": "Elite Fitness Đà Nẵng",
+      "city": "Đà Nẵng",
+      "address": "Tầng 7, Vĩnh Trung Plaza B, 255 - 257 Hùng Vương, Đà Nẵng",
+      "phone": "02367308088"
+    },
+    {
+      "name": "Elite Active Hạ Long",
+      "city": "Hạ Long",
+      "address": "Tầng 3 Vincom Plaza Hạ Long, Khu Cột Đồng Hồ, P. Bạch Đằng, TP Hạ Long",
+      "phone": "02033841166"
+    },
+    {
+      "name": "Elite Fitness Vinh City",
+      "city": "Vinh",
+      "address": "Tầng 3+4 tòa nhà City Hub, số 01 Lê Hồng Phong, Vinh",
+      "phone": "02387308899"
+    }
+  ]
+}

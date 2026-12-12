@@ -13,7 +13,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 LLM_PROVIDERS = ("openai", "anthropic")
-STT_PROVIDERS = ("openai", "deepgram")
+STT_PROVIDERS = ("openai", "deepgram", "cartesia")
 TTS_PROVIDERS = ("openai", "cartesia")
 
 # Provider -> biến môi trường chứa API key.
@@ -29,6 +29,7 @@ DEFAULT_MODELS = {
     ("llm", "anthropic"): "",  # để Pipecat chọn mặc định
     ("stt", "openai"): "gpt-4o-transcribe",
     ("stt", "deepgram"): "nova-3",
+    ("stt", "cartesia"): "ink-whisper",
     ("tts", "openai"): "gpt-realtime-2.1-mini",
     ("tts", "cartesia"): "",  # để Pipecat chọn mặc định
 }
@@ -69,6 +70,7 @@ class AgentConfig:
     vad_stop_secs: float = 0.2
     vad_confidence: float = 0.7
     allow_interruptions: bool = True
+    user_idle_timeout: float = 20.0
 
     api_keys: Mapping[str, str] = field(default_factory=dict, repr=False)
 
@@ -94,8 +96,11 @@ class AgentConfig:
         _check_range(errors, "LLM_TEMPERATURE", self.llm_temperature, 0.0, 2.0)
         _check_range(errors, "LLM_MAX_TOKENS", self.llm_max_tokens, 16, 4096)
         _check_range(errors, "TTS_SPEED", self.tts_speed, 0.25, 1.5)
+        if self.tts_provider == "cartesia":
+            _check_range(errors, "TTS_SPEED (cartesia)", self.tts_speed, 0.6, 1.5)
         _check_range(errors, "VAD_STOP_SECS", self.vad_stop_secs, 0.1, 3.0)
         _check_range(errors, "VAD_CONFIDENCE", self.vad_confidence, 0.0, 1.0)
+        _check_range(errors, "USER_IDLE_TIMEOUT_SECS", self.user_idle_timeout, 0.0, 300.0)
         _check_range(errors, "KB_TOP_K", self.kb_top_k, 1, 20)
         _check_range(errors, "KB_MIN_SCORE", self.kb_min_score, 0.0, 1.0)
 
@@ -127,6 +132,7 @@ class AgentConfig:
             f"voice={self.tts_voice} speed={self.tts_speed}",
             "vad": f"stop_secs={self.vad_stop_secs}, confidence={self.vad_confidence}",
             "interruptions": str(self.allow_interruptions),
+            "idle_timeout": f"{self.user_idle_timeout}s",
             **{
                 API_KEY_ENV[p]: mask_secret(self.api_key(p))
                 for p in sorted(self.required_providers())
@@ -174,6 +180,9 @@ def load_config(env: Mapping[str, str] | None = None) -> AgentConfig:
         vad_stop_secs=_parse(errors, "VAD_STOP_SECS", get("VAD_STOP_SECS", "0.2"), float),
         vad_confidence=_parse(errors, "VAD_CONFIDENCE", get("VAD_CONFIDENCE", "0.7"), float),
         allow_interruptions=_parse_bool(errors, "ALLOW_INTERRUPTIONS", get("ALLOW_INTERRUPTIONS")),
+        user_idle_timeout=_parse(
+            errors, "USER_IDLE_TIMEOUT_SECS", get("USER_IDLE_TIMEOUT_SECS", "20.0"), float
+        ),
         api_keys={p: get(name) for p, name in API_KEY_ENV.items()},
     )
     if errors:

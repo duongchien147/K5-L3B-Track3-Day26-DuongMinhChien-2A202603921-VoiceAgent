@@ -2,6 +2,14 @@
 
 Track 3A / 3B · Voice model & agent
 
+> **Domain đã triển khai:** **Elite Fitness — thông tin công khai có nguồn thật**: 20 FAQ từ 5 trang chính thức, danh bạ 11 CLB và 24 câu eval. Đây là bản demo học tập, không phải chatbot chính thức của Elite Fitness. Xem [nguồn và giới hạn dữ liệu](knowledge/SOURCES.md), [checklist](LAB_CHECKLIST.md), [quy trình đo voice](docs/VOICE_TEST_RUNBOOK.md).
+>
+> Nâng cao: **B** (`get_club_info`), **C** (`TurnLatencyObserver` + `latency --table`), **D** (idle). Cấu hình chạy hiện tại dùng **Cartesia STT/TTS + OpenRouter LLM**, không cần Deepgram; `.env.example` vẫn cung cấp baseline chỉ dùng OpenAI để tham khảo. Key OpenRouter không dùng được cho OpenAI STT/TTS.
+
+**Khó đọc tên tiếng Anh?** Dùng [24 câu dễ nói bằng tiếng Việt](docs/VOICE_QUESTIONS.md) hoặc
+`eval/voice_questions.json`. Bot hỗ trợ cách gọi gói kim cương/bạch kim/chỉ tập thể hình;
+không cần đọc tên thương hiệu trong từng câu. Bộ câu gốc vẫn giữ nguyên để đối chiếu kết quả cũ.
+
 | | |
 | --- | --- |
 | Hình thức | **Cá nhân** hoặc **nhóm 2–3 người** |
@@ -59,13 +67,13 @@ sequenceDiagram
     participant K as 📚 Knowledge base
     participant T as TTS
 
-    U->>V: "Thư viện mở cửa mấy giờ?"
+    U->>V: "Hotline Elite Fitness là số nào?"
     Note over V: chờ im lặng VAD_STOP_SECS (0.2s)
     V->>S: đoạn âm thanh
-    S->>L: "thư viện mở cửa mấy giờ"
-    L->>K: search_knowledge("giờ mở cửa thư viện")
-    K-->>L: found=true · "8h–21h các ngày trong tuần"
-    L->>T: "Thư viện mở từ 8 giờ sáng đến 9 giờ tối."
+    S->>L: "hotline elite fitness là số nào"
+    L->>K: search_knowledge("hotline Elite Fitness")
+    K-->>L: found=true · "1900 9091" · nguồn chính thức
+    L->>T: "Hotline Elite Fitness là 1900 9091."
     T-->>U: 🔊 phát giọng nói
     Note over U,T: Câu ngoài tài liệu → found=false → "Xin lỗi, mình chưa có thông tin này."
 ```
@@ -117,7 +125,10 @@ voice-agent run
 ```
 
 Mở <http://localhost:7860/client>, bấm **Connect**, cho phép micro và nói thử:
-*"Voice agent là gì?"*, *"Làm sao để giảm độ trễ?"*, *"Giá vàng hôm nay bao nhiêu?"*.
+*"Hotline Elite Fitness là số nào?"*, *"Zumba nhảy theo nhạc gì?"*, *"Giá vàng hôm nay bao nhiêu?"*.
+
+Ba cấu hình thí nghiệm: `voice-agent run --profile baseline`, `--profile balanced`, `--profile fast`.
+Mỗi cấu hình dùng phiên mới và cùng ít nhất 5 câu; xem [quy trình đo](docs/VOICE_TEST_RUNBOOK.md).
 
 Transcript mỗi phiên được ghi tại `logs/transcript-<session>.jsonl`. Log terminal in
 `TTFB` của STT/LLM/TTS — dùng để điền bảng latency.
@@ -125,8 +136,9 @@ Transcript mỗi phiên được ghi tại `logs/transcript-<session>.jsonl`. Lo
 Lệnh offline hữu ích (không cần mic, không gọi API):
 
 ```bash
-voice-agent ask "độ trễ là gì"     # xem tool search_knowledge trả gì
+voice-agent ask "hotline Elite Fitness"  # xem tool search_knowledge trả gì
 voice-agent eval                   # retrieval accuracy trên eval/questions.json
+voice-agent latency --table "logs/transcript-<session>.jsonl"  # log của phiên đã đo
 ```
 
 ## 3. Tuỳ chỉnh bằng `.env`
@@ -136,7 +148,7 @@ voice-agent eval                   # retrieval accuracy trên eval/questions.jso
 | Agent | `AGENT_NAME`, `AGENT_PERSONA`, `AGENT_GREETING`, `AGENT_LANGUAGE` | Tên, tính cách, câu chào, ngôn ngữ |
 | Kiến thức | `KNOWLEDGE_PATH`, `KB_TOP_K`, `KB_MIN_SCORE` | File tài liệu, số kết quả, ngưỡng "tìm thấy" |
 | LLM | `LLM_PROVIDER` (`openai`/`anthropic`), `LLM_MODEL`, `LLM_BASE_URL`, `LLM_TEMPERATURE`, `LLM_MAX_TOKENS` | `LLM_BASE_URL` dùng cho endpoint tương thích OpenAI (Groq, OpenRouter, Ollama…) |
-| STT | `STT_PROVIDER` (`openai`/`deepgram`), `STT_MODEL` | Nhận dạng giọng nói |
+| STT | `STT_PROVIDER` (`openai`/`deepgram`/`cartesia`), `STT_MODEL` | Cartesia dùng `ink-whisper`, key chung với TTS, hỗ trợ tiếng Việt |
 | TTS | `TTS_PROVIDER` (`openai`/`cartesia`), `TTS_MODEL`, `TTS_VOICE`, `TTS_SPEED`, `TTS_INSTRUCTIONS` | Giọng đọc |
 | Turn-taking | `VAD_STOP_SECS`, `VAD_CONFIDENCE`, `ALLOW_INTERRUPTIONS` | Khi nào coi là nói xong, có cho ngắt lời không |
 
@@ -149,13 +161,17 @@ Mọi giá trị được kiểm tra khi khởi động; sai sẽ báo lỗi rõ
 src/voice_agent/
 ├── config.py      # đọc + validate .env (không import Pipecat)
 ├── knowledge.py   # parse knowledge/faq.md, tìm kiếm từ khoá có IDF, bỏ dấu tiếng Việt
-├── tools.py       # tool search_knowledge cho function calling
+├── tools.py       # search_knowledge + get_club_info; tool lịch legacy không đăng ký
 ├── prompts.py     # system prompt cho voice (ngắn, không markdown, bắt buộc grounding)
 ├── services.py    # factory STT / LLM / TTS / VAD theo provider
 ├── bot.py         # pipeline Pipecat + transcript
 ├── evaluation.py  # đánh giá retrieval offline
-└── cli.py         # voice-agent check | ask | eval | run | submission-check
-knowledge/faq.md   # tài liệu — bạn thay bằng domain của mình
+├── experiments.py # 3 profile tuning + metadata không chứa key
+└── cli.py         # check | ask | eval | run [--profile ...] | latency | submission-check
+knowledge/faq.md   # 20 FAQ Elite Fitness có nguồn
+knowledge/clubs.json # danh bạ 11 CLB
+knowledge/SOURCES.md # nguồn, ngày truy cập và giới hạn
+LAB_CHECKLIST.md  # trạng thái CP1–CP5 và các phần cần đo thật
 eval/questions.json
 ARCHITECTURE.md    # bạn hoàn thiện
 docs/EVALUATION.md # bạn hoàn thiện

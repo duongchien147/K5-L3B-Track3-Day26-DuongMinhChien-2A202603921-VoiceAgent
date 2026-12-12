@@ -1,0 +1,37 @@
+[
+  {
+    "id": "S1",
+    "title": "Hội viên",
+    "url": "https://elitefitness.com.vn/membership/",
+    "retrieved_at": "2026-12-12T18:32:33.333882+07:00",
+    "sha256_response": "83930ca5a7ff000d18878cd6d5e61817ab973cd15c0877f855404e9ccb71a1c2"
+  },
+  {
+    "id": "S2",
+    "title": "Lớp học",
+    "url": "https://elitefitness.com.vn/class/",
+    "retrieved_at": "2026-12-12T18:32:34.255800+07:00",
+    "sha256_response": "44573207126317271ab007a96094ea64863fa30e1ca9841309367cab9fbc2c56"
+  },
+  {
+    "id": "S3",
+    "title": "Huấn luyện viên cá nhân",
+    "url": "https://elitefitness.com.vn/personal-training/",
+    "retrieved_at": "2026-12-12T18:32:33.259963+07:00",
+    "sha256_response": "dfdd80eb4cb9231052ed773af9235a160b5454cf7b5ecf62f886eb75de37a104"
+  },
+  {
+    "id": "S4",
+    "title": "Wellness",
+    "url": "https://elitefitness.com.vn/wellness/",
+    "retrieved_at": "2026-12-12T18:32:33.268655+07:00",
+    "sha256_response": "c8c0db76852ea2e0b395860aec6a0a52016d0765b48fe2baacd3c511ef73ee27"
+  },
+  {
+    "id": "S5",
+    "title": "Câu lạc bộ",
+    "url": "https://elitefitness.com.vn/club/",
+    "retrieved_at": "2026-12-12T18:32:33.237140+07:00",
+    "sha256_response": "aaa4c8e7890b98d160b8cec78017bbc1d316fa84686d9ecbd8619042f91fe0df"
+  }
+]

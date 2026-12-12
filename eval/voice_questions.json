@@ -1,0 +1,98 @@
+[
+  {
+    "question": "Tôi muốn gọi tổng đài của trung tâm này, số bao nhiêu?",
+    "expect": "Số điện thoại hotline tổng đài Elite Fitness là gì?"
+  },
+  {
+    "question": "Trung tâm này có câu lạc bộ ở những thành phố nào?",
+    "expect": "Hệ thống Elite Fitness có câu lạc bộ ở những thành phố nào?"
+  },
+  {
+    "question": "Địa chỉ phòng tập Xuân Diệu ở đâu?",
+    "expect": "Địa chỉ câu lạc bộ Elite Fitness Xuân Diệu ở đâu?"
+  },
+  {
+    "question": "Phòng tập Bà Triệu nằm tầng mấy?",
+    "expect": "Địa chỉ câu lạc bộ Elite Fitness Bà Triệu ở đâu?"
+  },
+  {
+    "question": "Ở Đà Nẵng thì phòng tập nằm chỗ nào?",
+    "expect": "Địa chỉ câu lạc bộ Elite Fitness Đà Nẵng ở đâu?"
+  },
+  {
+    "question": "Cho tôi địa chỉ phòng tập ở Vinh.",
+    "expect": "Địa chỉ câu lạc bộ Elite Fitness Vinh City ở đâu?"
+  },
+  {
+    "question": "Gói kim cương một tháng giá bao nhiêu?",
+    "expect": "Giá gói Diamond Passport một tháng bao nhiêu tiền?"
+  },
+  {
+    "question": "Gói kim cương một năm giá bao nhiêu?",
+    "expect": "Giá gói Diamond Passport mười hai tháng một năm bao nhiêu?"
+  },
+  {
+    "question": "Gói bạch kim một năm giá bao nhiêu?",
+    "expect": "Giá gói Platinum mười hai tháng một năm bao nhiêu?"
+  },
+  {
+    "question": "Gói chỉ tập thể hình một năm giá bao nhiêu?",
+    "expect": "Giá gói Only Gym mười hai tháng một năm bao nhiêu?"
+  },
+  {
+    "question": "Trung tâm này có những nhóm lớp học nào?",
+    "expect": "Elite Fitness có những nhóm lớp học nào?"
+  },
+  {
+    "question": "Lớp zum ba nhảy theo nhạc gì?",
+    "expect": "Lớp Zumba nhảy theo nhạc gì và tập thế nào?"
+  },
+  {
+    "question": "Lớp pi la tét trên thảm có nhẹ không?",
+    "expect": "Pilates Mat là gì và cường độ tập thế nào?"
+  },
+  {
+    "question": "Lớp pi la tét dùng máy được giới thiệu có tác dụng gì?",
+    "expect": "Pilates Reformer hướng đến mục tiêu gì?"
+  },
+  {
+    "question": "Người mới học yoga có lớp định hướng không?",
+    "expect": "Người mới bắt đầu học Yoga có lớp Yoga Orientation không?"
+  },
+  {
+    "question": "Huấn luyện viên cá nhân có thiết kế lộ trình riêng không?",
+    "expect": "Huấn luyện viên cá nhân PT có thiết kế lộ trình riêng không?"
+  },
+  {
+    "question": "Hồ bơi bốn mùa dùng nước gì?",
+    "expect": "Bể bơi hồ bơi bốn mùa Elite Fitness sử dụng công nghệ gì?"
+  },
+  {
+    "question": "Trung tâm có dịch vụ xông hơi không?",
+    "expect": "Elite Fitness có khu vực xông hơi không?"
+  },
+  {
+    "question": "Trẻ em có lớp yoga riêng không?",
+    "expect": "Có lớp Kid Yoga cho trẻ em không?"
+  },
+  {
+    "question": "Lớp đạp xe trong nhà có tập theo nhạc không?",
+    "expect": "Les Mills RPM là lớp đạp xe trong nhà hay ngoài trời?"
+  },
+  {
+    "question": "Giá vàng hôm nay bao nhiêu?",
+    "expect": null
+  },
+  {
+    "question": "Thời tiết Hà Nội ngày mai có mưa không?",
+    "expect": null
+  },
+  {
+    "question": "Điểm chuẩn ngành công nghệ thông tin năm nay là bao nhiêu?",
+    "expect": null
+  },
+  {
+    "question": "Cách nấu phở bò gia truyền ngon nhất là gì?",
+    "expect": null
+  }
+]

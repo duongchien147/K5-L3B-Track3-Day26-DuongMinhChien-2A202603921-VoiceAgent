@@ -42,6 +42,15 @@ def build_stt(cfg: AgentConfig):
                 **_drop_empty(model=model, language=_language(cfg.language))
             ),
         )
+    if cfg.stt_provider == "cartesia":
+        from pipecat.services.cartesia.stt import CartesiaSTTService
+
+        return CartesiaSTTService(
+            api_key=cfg.api_key("cartesia"),
+            settings=CartesiaSTTService.Settings(
+                **_drop_empty(model=model, language=_language(cfg.language))
+            ),
+        )
     raise ValueError(f"STT provider không hỗ trợ: {cfg.stt_provider}")
 
 
@@ -87,12 +96,13 @@ def build_tts(cfg: AgentConfig):
             ),
         )
     if cfg.tts_provider == "cartesia":
-        from pipecat.services.cartesia.tts import CartesiaTTSService
+        from pipecat.services.cartesia.tts import CartesiaTTSService, GenerationConfig
 
         return CartesiaTTSService(
             api_key=cfg.api_key("cartesia"),
             settings=CartesiaTTSService.Settings(
-                **_drop_empty(model=model, voice=cfg.tts_voice, language=_language(cfg.language))
+                **_drop_empty(model=model, voice=cfg.tts_voice, language=_language(cfg.language)),
+                generation_config=GenerationConfig(speed=cfg.tts_speed),
             ),
         )
     raise ValueError(f"TTS provider không hỗ trợ: {cfg.tts_provider}")

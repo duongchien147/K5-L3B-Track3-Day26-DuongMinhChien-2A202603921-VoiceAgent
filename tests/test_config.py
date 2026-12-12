@@ -13,6 +13,22 @@ def test_defaults_only_need_openai_key(base_env):
     assert cfg.model_for("llm") == "gpt-4.1-mini"
 
 
+def test_cartesia_stt_and_tts_share_key_and_do_not_require_deepgram(base_env):
+    cfg = load_config({
+        **base_env, "STT_PROVIDER": "cartesia", "TTS_PROVIDER": "cartesia",
+        "CARTESIA_API_KEY": "ck-test", "TTS_VOICE": "097283b8-f785-42e2-bbf0-83738e0be65a",
+    })
+    cfg.validate()
+    assert cfg.required_providers() == {"openai", "cartesia"}
+    assert cfg.model_for("stt") == "ink-whisper"
+
+
+def test_cartesia_stt_requires_cartesia_key(base_env):
+    cfg = load_config({**base_env, "STT_PROVIDER": "cartesia"})
+    with pytest.raises(ConfigError, match="CARTESIA_API_KEY"):
+        cfg.validate()
+
+
 def test_missing_key_for_selected_provider_is_reported(base_env):
     env = {**base_env, "LLM_PROVIDER": "anthropic"}
     with pytest.raises(ConfigError, match="ANTHROPIC_API_KEY"):
@@ -32,6 +48,7 @@ def test_placeholder_key_counts_as_missing(base_env):
         ("TTS_SPEED", "0"),
         ("VAD_STOP_SECS", "10"),
         ("VAD_CONFIDENCE", "1.5"),
+        ("USER_IDLE_TIMEOUT_SECS", "500"),
         ("LLM_PROVIDER", "unknown"),
         ("STT_PROVIDER", "whisper-local"),
     ],

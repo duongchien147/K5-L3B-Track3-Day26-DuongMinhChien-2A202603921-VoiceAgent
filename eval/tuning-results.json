@@ -1,0 +1,260 @@
+{
+  "review_date": "2026-12-12",
+  "timezone": "Asia/Saigon",
+  "method": "Transcript review by Codex; first attempt per planned topic; partial answers excluded from full-content pass count; no audio/WER verification",
+  "selected_profile": "balanced",
+  "sessions": [
+    {
+      "profile": "baseline",
+      "session": "2eb614f5",
+      "source_log": "logs/transcript-2eb614f5.jsonl",
+      "sha256": "109c6bb40171847b2e875d157825752fec85847b5f6a92288a589dea58c22ed3",
+      "config": {
+        "profile": "baseline",
+        "agent": "Trợ lý Elite Fitness (LAB)",
+        "stt_provider": "cartesia",
+        "stt_model": "ink-whisper",
+        "llm_provider": "openai",
+        "llm_model": "openai/gpt-4.1-mini",
+        "llm_temperature": 0.3,
+        "llm_max_tokens": 300,
+        "tts_provider": "cartesia",
+        "tts_model": "sonic-3.6",
+        "tts_voice": "097283b8-f785-42e2-bbf0-83738e0be65a",
+        "tts_speed": 1,
+        "vad_stop_secs": 0.2,
+        "vad_confidence": 0.7,
+        "allow_interruptions": true,
+        "user_idle_timeout": 20,
+        "kb_top_k": 3,
+        "kb_min_score": 0.2
+      },
+      "first_attempt_turn_numbers": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ],
+      "first_attempt_latency_s": [
+        3.297,
+        3.109,
+        1.547,
+        3.5,
+        1.344
+      ],
+      "first_attempt_stats": {
+        "count": 5,
+        "min": 1.344,
+        "avg": 2.559,
+        "p90": 3.419,
+        "max": 3.5
+      },
+      "first_attempt_content_pass": 3,
+      "first_attempt_total": 5,
+      "all_attempt_latency_s": [
+        3.297,
+        3.109,
+        1.547,
+        3.453,
+        3.5,
+        1.344
+      ],
+      "all_attempt_stats": {
+        "count": 6,
+        "min": 1.344,
+        "avg": 2.708,
+        "p90": 3.476,
+        "max": 3.5
+      },
+      "all_attempt_content_pass": 3,
+      "all_attempt_total": 6,
+      "retry_count": 1,
+      "bot_interrupted_events": 0,
+      "tool_calls": 4,
+      "content_labels": [
+        "Không đạt",
+        "Đạt",
+        "Hỏi lại, chưa trả lời",
+        "Một phần",
+        "Đạt",
+        "Đạt"
+      ],
+      "review_notes": [
+        "Không trả hotline dù KB có 1900 9091; get_club_info nhận tham số tổng đài và trả found=false.",
+        "Đúng 3 triệu đồng/1 tháng và nhắc xác nhận giá hiện hành.",
+        "STT ghi tên lớp và câu hỏi thành đoạn ngắn; bot hỏi lại, chưa đưa loại nhạc.",
+        "Lượt hỏi lại Zumba: có nhạc Latinh đúng nguồn nhưng bot thêm tên lớp Dăm Ba Nhảy chưa có trong KB.",
+        "Đúng nước muối khoáng.",
+        "Từ chối giá vàng đúng; STT ghi SGC; không có tool call trong lượt này."
+      ]
+    },
+    {
+      "profile": "balanced",
+      "session": "62d0e111",
+      "source_log": "logs/transcript-62d0e111.jsonl",
+      "sha256": "a6934039a06793c285a490844094589c0a6d4d443f82959e5debca2fcc2e11e9",
+      "config": {
+        "profile": "balanced",
+        "agent": "Trợ lý Elite Fitness (LAB)",
+        "stt_provider": "cartesia",
+        "stt_model": "ink-whisper",
+        "llm_provider": "openai",
+        "llm_model": "openai/gpt-4.1-mini",
+        "llm_temperature": 0.2,
+        "llm_max_tokens": 200,
+        "tts_provider": "cartesia",
+        "tts_model": "sonic-3.6",
+        "tts_voice": "097283b8-f785-42e2-bbf0-83738e0be65a",
+        "tts_speed": 1,
+        "vad_stop_secs": 0.6,
+        "vad_confidence": 0.7,
+        "allow_interruptions": true,
+        "user_idle_timeout": 20,
+        "kb_top_k": 3,
+        "kb_min_score": 0.2
+      },
+      "first_attempt_turn_numbers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "first_attempt_latency_s": [
+        3.25,
+        3.14,
+        3.187,
+        3.156,
+        1.578
+      ],
+      "first_attempt_stats": {
+        "count": 5,
+        "min": 1.578,
+        "avg": 2.862,
+        "p90": 3.225,
+        "max": 3.25
+      },
+      "first_attempt_content_pass": 5,
+      "first_attempt_total": 5,
+      "all_attempt_latency_s": [
+        3.25,
+        3.14,
+        3.187,
+        3.156,
+        1.578
+      ],
+      "all_attempt_stats": {
+        "count": 5,
+        "min": 1.578,
+        "avg": 2.862,
+        "p90": 3.225,
+        "max": 3.25
+      },
+      "all_attempt_content_pass": 5,
+      "all_attempt_total": 5,
+      "retry_count": 0,
+      "bot_interrupted_events": 0,
+      "tool_calls": 4,
+      "content_labels": [
+        "Đạt",
+        "Đạt",
+        "Đạt",
+        "Đạt",
+        "Đạt"
+      ],
+      "review_notes": [
+        "Hotline 1900 9091 đúng nguồn.",
+        "Đúng 3 triệu đồng/1 tháng và nhắc xác nhận giá hiện hành.",
+        "STT ghi Dung ba nhưng bot khôi phục Zumba và trả nhạc Latinh đúng.",
+        "Đúng nước muối khoáng.",
+        "Từ chối giá vàng đúng; STT ghi SGC; không có tool call trong lượt này."
+      ]
+    },
+    {
+      "profile": "fast",
+      "session": "ae244279",
+      "source_log": "logs/transcript-ae244279.jsonl",
+      "sha256": "34e4ee2fe01d61c3596ddfc91d01fd4230c563b240df516f57dd6f7ede0a60f7",
+      "config": {
+        "profile": "fast",
+        "agent": "Trợ lý Elite Fitness (LAB)",
+        "stt_provider": "cartesia",
+        "stt_model": "ink-whisper",
+        "llm_provider": "openai",
+        "llm_model": "openai/gpt-4.1-mini",
+        "llm_temperature": 0.2,
+        "llm_max_tokens": 150,
+        "tts_provider": "cartesia",
+        "tts_model": "sonic-3.6",
+        "tts_voice": "097283b8-f785-42e2-bbf0-83738e0be65a",
+        "tts_speed": 1,
+        "vad_stop_secs": 0.3,
+        "vad_confidence": 0.7,
+        "allow_interruptions": true,
+        "user_idle_timeout": 20,
+        "kb_top_k": 3,
+        "kb_min_score": 0.2
+      },
+      "first_attempt_turn_numbers": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "first_attempt_latency_s": [
+        3.703,
+        3.453,
+        2.797,
+        4.407,
+        1.453
+      ],
+      "first_attempt_stats": {
+        "count": 5,
+        "min": 1.453,
+        "avg": 3.163,
+        "p90": 4.125,
+        "max": 4.407
+      },
+      "first_attempt_content_pass": 3,
+      "first_attempt_total": 5,
+      "all_attempt_latency_s": [
+        3.703,
+        2.906,
+        3.453,
+        2.797,
+        4.407,
+        1.453
+      ],
+      "all_attempt_stats": {
+        "count": 6,
+        "min": 1.453,
+        "avg": 3.12,
+        "p90": 4.055,
+        "max": 4.407
+      },
+      "all_attempt_content_pass": 4,
+      "all_attempt_total": 6,
+      "retry_count": 1,
+      "bot_interrupted_events": 0,
+      "tool_calls": 5,
+      "content_labels": [
+        "Không đạt",
+        "Đạt",
+        "Đạt",
+        "Một phần",
+        "Đạt",
+        "Đạt"
+      ],
+      "review_notes": [
+        "Câu hotline bị STT ghi sai nội dung; bot tìm query sai và từ chối.",
+        "Hỏi lại hotline: trả đúng 1900 9091.",
+        "Đúng 3 triệu đồng/1 tháng và nhắc xác nhận giá hiện hành.",
+        "Trả nhạc Latinh đúng nhưng bot dùng tên Dung Ba chưa có trong KB và diễn đạt nhạc Zumba.",
+        "Đúng nước muối khoáng.",
+        "Từ chối giá vàng đúng; không có tool call trong lượt này."
+      ]
+    }
+  ]
+}

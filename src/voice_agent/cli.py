@@ -1,4 +1,4 @@
-"""CLI: voice-agent {check, ask, eval, run, submission-check}."""
+"""CLI: voice-agent {check, ask, eval, run, latency, submission-check}."""
 
 from __future__ import annotations
 
@@ -10,7 +10,15 @@ import sys
 
 from .config import PROJECT_ROOT, ConfigError, load_config
 from .evaluation import accuracy, load_cases, run_eval
+from .experiments import PROFILES, experiment_overrides
 from .knowledge import KnowledgeBase
+from .latency import (
+    expand_log_paths,
+    extract_latencies,
+    format_evaluation_markdown,
+    pair_turns,
+    summarize_latencies,
+)
 from .tools import search_knowledge
 
 EVAL_PATH = PROJECT_ROOT / "eval" / "questions.json"
@@ -126,7 +134,13 @@ def cmd_run(args: argparse.Namespace) -> int:
         return 1
     cmd = [sys.executable, "-m", "voice_agent.bot", "--host", args.host, "--port", str(args.port)]
     print(f"→ Mở trình duyệt: http://localhost:{args.port}/client  (Ctrl+C để dừng)")
-    return subprocess.call(cmd, env=os.environ.copy())
+    child_env = os.environ.copy()
+    profile = getattr(args, "profile", None)
+    if profile:
+        child_env.update(experiment_overrides(profile))
+        child_env["VOICE_AGENT_PROFILE"] = profile
+        print(f"Cấu hình tuning: {profile}")
+    return subprocess.call(cmd, env=child_env)
 
 
 def has_video_link(text: str) -> bool:
@@ -198,6 +212,32 @@ def cmd_submission_check(args: argparse.Namespace) -> int:
     return 0 if not failed else 1
 
 
+def cmd_latency(args: argparse.Namespace) -> int:
+    try:
+        paths = expand_log_paths(args.paths)
+        values = extract_latencies(paths)
+    except (OSError, ValueError) as exc:
+        print(f"✗ Không đọc được dữ liệu latency: {exc}")
+        return 1
+    if not paths:
+        print("✗ Không tìm thấy file transcript nào.")
+        return 1
+    if not values:
+        print(f"✗ Không có bản ghi latency nào trong {len(paths)} file.")
+        return 1
+    stats = summarize_latencies(values)
+    print(
+        f"Latency ({stats['count']} lượt từ {len(paths)} file): "
+        f"avg={stats['avg']:.3f}s | p90={stats['p90']:.3f}s | "
+        f"min={stats['min']:.3f}s | max={stats['max']:.3f}s"
+    )
+    if args.table:
+        turns = pair_turns(paths)
+        if turns:
+            print("\n" + format_evaluation_markdown(turns))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="voice-agent", description="Day 26 Voice Agent hỏi đáp")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -217,11 +257,21 @@ def build_parser() -> argparse.ArgumentParser:
     run = sub.add_parser("run", help="Chạy voice agent, mở http://localhost:7860/client")
     run.add_argument("--host", default="localhost")
     run.add_argument("--port", type=int, default=7860)
+    run.add_argument("--profile", choices=tuple(PROFILES), help="Cấu hình thí nghiệm tuning")
     run.set_defaults(func=cmd_run)
 
     sub.add_parser("submission-check", help="Checklist trước khi nộp bài").set_defaults(
         func=cmd_submission_check
     )
+
+    lat = sub.add_parser("latency", help="Tính trung bình và p90 latency từ transcript JSONL")
+    lat.add_argument("paths", nargs="+", help="Đường dẫn hoặc pattern tới logs/transcript-*.jsonl")
+    lat.add_argument(
+        "--table",
+        action="store_true",
+        help="In thêm bảng Markdown ghép lượt hỏi/đáp để điền docs/EVALUATION.md",
+    )
+    lat.set_defaults(func=cmd_latency)
     return parser
 
 

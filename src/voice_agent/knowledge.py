@@ -23,6 +23,8 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
+from .voice_aliases import canonicalize_voice_query
+
 # Âm tiết quá phổ biến, không mang nghĩa khi so khớp (đã bỏ dấu).
 _STOPWORD_TEXT = (
     "la gi cua va co khong the nao nhu cho voi duoc mot cac nhung toi minh ban "
@@ -130,7 +132,7 @@ class KnowledgeBase:
         (khớp ở heading tính nặng hơn khớp ở câu trả lời), chia cho tổng trọng số của
         mọi n-gram trong câu hỏi. Hoà điểm thì ưu tiên mục có heading cụ thể hơn.
         """
-        query_grams = ngrams(query)
+        query_grams = ngrams(canonicalize_voice_query(normalize(query)))
         if not query_grams:
             return []
         weights = {g: self._idf.get(g, self._max_idf) for g in query_grams}

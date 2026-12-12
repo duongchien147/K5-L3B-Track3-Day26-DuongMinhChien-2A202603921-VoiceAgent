@@ -15,7 +15,7 @@ import uuid
 
 from loguru import logger
 from pipecat.adapters.llm.schemas.tools_schema import ToolsSchema
-from pipecat.frames.frames import LLMRunFrame, TTSSpeakFrame
+from pipecat.frames.frames import EndWorkerFrame, LLMRunFrame, TTSSpeakFrame
 from pipecat.pipeline.pipeline import Pipeline
 from pipecat.pipeline.worker import PipelineParams, PipelineWorker
 from pipecat.processors.aggregators.llm_context import LLMContext
@@ -30,29 +30,47 @@ from pipecat.turns.user_mute.always_user_mute_strategy import AlwaysUserMuteStra
 from pipecat.workers.runner import WorkerRunner
 
 from .config import AgentConfig, load_config
+from .experiments import session_metadata
+from .idle import IdleHandler
 from .knowledge import KnowledgeBase
+from .latency import TurnLatencyObserver
 from .prompts import build_system_prompt
 from .services import build_llm, build_stt, build_tts, build_vad
-from .tools import SEARCH_KNOWLEDGE, knowledge_tool_schema, make_knowledge_handler
+from .tools import (
+    GET_CLUB_INFO,
+    SEARCH_KNOWLEDGE,
+    club_tool_schema,
+    knowledge_tool_schema,
+    make_club_handler,
+    make_knowledge_handler,
+)
 from .transcript import TranscriptLogger
 
 
 async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: AgentConfig):
     session_id = uuid.uuid4().hex[:8]
     transcript = TranscriptLogger(session_id)
+    transcript.write(
+        "session", "Session configuration",
+        config=session_metadata(cfg, os.environ.get("VOICE_AGENT_PROFILE", "custom")),
+    )
     kb = KnowledgeBase.from_file(cfg.knowledge_path)
     logger.info("Session {} | KB {} mục | {}", session_id, len(kb), cfg.summary())
 
     stt = build_stt(cfg)
     llm = build_llm(cfg, build_system_prompt(cfg))
     tts = build_tts(cfg)
-    llm.register_function(SEARCH_KNOWLEDGE, make_knowledge_handler(kb, cfg))
+    llm.register_function(SEARCH_KNOWLEDGE, make_knowledge_handler(kb, cfg, transcript))
+    llm.register_function(GET_CLUB_INFO, make_club_handler(transcript=transcript))
 
-    context = LLMContext(tools=ToolsSchema(standard_tools=[knowledge_tool_schema()]))
+    context = LLMContext(
+        tools=ToolsSchema(standard_tools=[knowledge_tool_schema(), club_tool_schema()])
+    )
     user_aggregator, assistant_aggregator = LLMContextAggregatorPair(
         context,
         user_params=LLMUserAggregatorParams(
             vad_analyzer=build_vad(cfg),
+            user_idle_timeout=cfg.user_idle_timeout,
             # Không cho chen ngang: tắt mic phía agent trong lúc bot đang nói.
             user_mute_strategies=[] if cfg.allow_interruptions else [AlwaysUserMuteStrategy()],
         ),
@@ -70,17 +88,33 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: A
         ]
     )
 
+    latency_observer = TurnLatencyObserver(transcript)
     worker = PipelineWorker(
         pipeline,
         # enable_metrics: log TTFB/processing time của STT, LLM, TTS -> dùng cho bảng latency.
         params=PipelineParams(enable_metrics=True, enable_usage_metrics=True),
+        observers=[latency_observer],
     )
     runner = WorkerRunner(handle_sigint=runner_args.handle_sigint)
     await runner.add_workers(worker)
 
+    idle_handler = IdleHandler()
+
     @user_aggregator.event_handler("on_user_turn_stopped")
     async def on_user_turn_stopped(aggregator, strategy, message):
+        idle_handler.reset()
         transcript.write("user", message.content)
+
+    @user_aggregator.event_handler("on_user_turn_idle")
+    async def on_user_turn_idle(aggregator):
+        latency_observer.clear_pending_turn()
+        message, should_end = idle_handler.next_action()
+        transcript.write("assistant", message, idle=True, ending=should_end, queued=True)
+        # Đã ghi riêng câu scripted; không để aggregator ghi lại thành một đáp án FAQ.
+        frames = [TTSSpeakFrame(message, append_to_context=False)]
+        if should_end:
+            frames.append(EndWorkerFrame())
+        await worker.queue_frames(frames)
 
     @assistant_aggregator.event_handler("on_assistant_turn_stopped")
     async def on_assistant_turn_stopped(aggregator, message):
@@ -90,8 +124,8 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: A
     async def on_client_ready(rtvi):
         if cfg.greeting:
             context.add_message({"role": "assistant", "content": cfg.greeting})
-            transcript.write("assistant", cfg.greeting, greeting=True)
-            await worker.queue_frames([TTSSpeakFrame(cfg.greeting)])
+            transcript.write("assistant", cfg.greeting, greeting=True, queued=True)
+            await worker.queue_frames([TTSSpeakFrame(cfg.greeting, append_to_context=False)])
         else:
             context.add_message(
                 {"role": "developer", "content": "Hãy chào và giới thiệu bản thân trong một câu."}

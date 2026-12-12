@@ -1,12 +1,98 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "mình muốn gọi tổng đài Elite thì bấm số nào",
+    "expect": "Số điện thoại hotline tổng đài Elite Fitness là gì?"
+  },
+  {
+    "question": "Elite có chi nhánh ở những thành phố nào vậy",
+    "expect": "Hệ thống Elite Fitness có câu lạc bộ ở những thành phố nào?"
+  },
+  {
+    "question": "cho mình xin địa chỉ phòng tập Xuân Diệu",
+    "expect": "Địa chỉ câu lạc bộ Elite Fitness Xuân Diệu ở đâu?"
+  },
+  {
+    "question": "phòng tập bà triệu nằm tầng mấy",
+    "expect": "Địa chỉ câu lạc bộ Elite Fitness Bà Triệu ở đâu?"
+  },
+  {
+    "question": "o da nang thi phong tap nam cho nao",
+    "expect": "Địa chỉ câu lạc bộ Elite Fitness Đà Nẵng ở đâu?"
+  },
+  {
+    "question": "mình ở Vinh tìm phòng tập City Hub",
+    "expect": "Địa chỉ câu lạc bộ Elite Fitness Vinh City ở đâu?"
+  },
+  {
+    "question": "Diamond Passport tập một tháng tốn bao nhiêu",
+    "expect": "Giá gói Diamond Passport một tháng bao nhiêu tiền?"
+  },
+  {
+    "question": "Diamond Passport cả năm giá thế nào",
+    "expect": "Giá gói Diamond Passport mười hai tháng một năm bao nhiêu?"
+  },
+  {
+    "question": "thẻ Platinum một năm hết bao nhiêu tiền",
+    "expect": "Giá gói Platinum mười hai tháng một năm bao nhiêu?"
+  },
+  {
+    "question": "Only Gym mua mười hai tháng giá bao nhiêu",
+    "expect": "Giá gói Only Gym mười hai tháng một năm bao nhiêu?"
+  },
+  {
+    "question": "bên Elite có các loại lớp học gì",
+    "expect": "Elite Fitness có những nhóm lớp học nào?"
+  },
+  {
+    "question": "Zumba nhảy theo nhạc gì thế",
+    "expect": "Lớp Zumba nhảy theo nhạc gì và tập thế nào?"
+  },
+  {
+    "question": "mình muốn hỏi Pilates Mat có nhẹ không",
+    "expect": "Pilates Mat là gì và cường độ tập thế nào?"
+  },
+  {
+    "question": "Pilates Reformer được giới thiệu có tác dụng gì",
+    "expect": "Pilates Reformer hướng đến mục tiêu gì?"
+  },
+  {
+    "question": "mới học yoga thì có lớp định hướng không",
+    "expect": "Người mới bắt đầu học Yoga có lớp Yoga Orientation không?"
+  },
+  {
+    "question": "thuê PT có được thiết kế lộ trình cá nhân hóa không",
+    "expect": "Huấn luyện viên cá nhân PT có thiết kế lộ trình riêng không?"
+  },
+  {
+    "question": "ho boi bon mua dung nuoc gi",
+    "expect": "Bể bơi hồ bơi bốn mùa Elite Fitness sử dụng công nghệ gì?"
+  },
+  {
+    "question": "Elite có dịch vụ xông hơi không bạn",
+    "expect": "Elite Fitness có khu vực xông hơi không?"
+  },
+  {
+    "question": "trẻ em có lớp Kid Yoga không",
+    "expect": "Có lớp Kid Yoga cho trẻ em không?"
+  },
+  {
+    "question": "RPM có phải đạp xe trong nhà theo nhạc không",
+    "expect": "Les Mills RPM là lớp đạp xe trong nhà hay ngoài trời?"
+  },
+  {
+    "question": "giá vàng SJC hôm nay bao nhiêu",
+    "expect": null
+  },
+  {
+    "question": "thời tiết Hà Nội ngày mai có mưa không",
+    "expect": null
+  },
+  {
+    "question": "điểm chuẩn ngành công nghệ thông tin năm nay",
+    "expect": null
+  },
+  {
+    "question": "cách nấu phở bò gia truyền ngon nhất",
+    "expect": null
+  }
 ]

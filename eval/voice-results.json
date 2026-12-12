@@ -1,0 +1,448 @@
+{
+  "review_date": "2026-12-12",
+  "timezone": "Asia/Saigon",
+  "source_log": "logs/transcript-fd7fdf50.jsonl",
+  "source_sha256": "9df19d2b9415be71937e5820e78d39848a73805a9378c087d02f8e358e8485c1",
+  "session": "fd7fdf50",
+  "config": {
+    "behavior_version": "vi-aliases-v1",
+    "profile": "balanced",
+    "agent": "Trợ lý Elite Fitness (LAB)",
+    "stt_provider": "cartesia",
+    "stt_model": "ink-whisper",
+    "llm_provider": "openai",
+    "llm_model": "openai/gpt-4.1-mini",
+    "llm_temperature": 0.2,
+    "llm_max_tokens": 200,
+    "tts_provider": "cartesia",
+    "tts_model": "sonic-3.6",
+    "tts_voice": "097283b8-f785-42e2-bbf0-83738e0be65a",
+    "tts_speed": 1,
+    "vad_stop_secs": 0.6,
+    "vad_confidence": 0.7,
+    "allow_interruptions": true,
+    "user_idle_timeout": 20,
+    "kb_top_k": 3,
+    "kb_min_score": 0.2
+  },
+  "method": "Manual content review by Codex against FAQ and tool results; planned questions grouped with continuations/retries; STT text is not acoustic ground truth; partial/unsupported answers excluded from full pass.",
+  "coverage": {
+    "planned_cases": 24,
+    "reviewed_cases": 24,
+    "stt_records": 35,
+    "response_turns": 32,
+    "latency_samples": 32,
+    "tool_calls": 16,
+    "first_attempt_content_pass": 16,
+    "final_content_pass": 18,
+    "in_scope_full_pass": 14,
+    "in_scope_total": 20,
+    "out_of_scope_refusal_pass": 4,
+    "out_of_scope_total": 4,
+    "unsupported_addition_case_numbers": [
+      12,
+      13,
+      14
+    ],
+    "nonfull_case_numbers": [
+      4,
+      12,
+      13,
+      14,
+      19,
+      20
+    ],
+    "bot_interrupted_events": 2
+  },
+  "latency": {
+    "all_response_samples": {
+      "count": 32,
+      "min": 1.25,
+      "avg": 2.307,
+      "p90": 3.31,
+      "max": 3.5
+    },
+    "first_response_per_case": {
+      "count": 24,
+      "min": 1.25,
+      "avg": 2.434,
+      "p90": 3.368,
+      "max": 3.5
+    },
+    "first_response_turn_numbers": [
+      2,
+      3,
+      4,
+      5,
+      9,
+      10,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      19,
+      23,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      32,
+      33,
+      34,
+      35
+    ]
+  },
+  "cases": [
+    {
+      "case_number": 1,
+      "expected_heading": "Số điện thoại hotline tổng đài Elite Fitness là gì?",
+      "stt_turn_numbers": [
+        1,
+        2
+      ],
+      "first_response_turn": 2,
+      "displayed_answer_turn": 2,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Câu hotline chia thành 2 đoạn STT; trả đúng 1900 9091 ở lượt 2."
+    },
+    {
+      "case_number": 2,
+      "expected_heading": "Hệ thống Elite Fitness có câu lạc bộ ở những thành phố nào?",
+      "stt_turn_numbers": [
+        3
+      ],
+      "first_response_turn": 3,
+      "displayed_answer_turn": 3,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Đúng 4 thành phố Hà Nội, Đà Nẵng, Hạ Long, Vinh."
+    },
+    {
+      "case_number": 3,
+      "expected_heading": "Địa chỉ câu lạc bộ Elite Fitness Xuân Diệu ở đâu?",
+      "stt_turn_numbers": [
+        4
+      ],
+      "first_response_turn": 4,
+      "displayed_answer_turn": 4,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Đúng 51 Xuân Diệu, Tây Hồ, Hà Nội; có dữ liệu trong danh bạ tool trước đó."
+    },
+    {
+      "case_number": 4,
+      "expected_heading": "Địa chỉ câu lạc bộ Elite Fitness Bà Triệu ở đâu?",
+      "stt_turn_numbers": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "first_response_turn": 5,
+      "displayed_answer_turn": 8,
+      "classification": "Không đạt",
+      "first_attempt_content_pass": false,
+      "final_content_pass": false,
+      "unsupported_addition": false,
+      "notes": "Bà Triệu thành 3 triệu; lượt 6 trả nhầm Vinh City tầng 3–4; các lượt khác hỏi rõ, chưa có đáp án tầng 6 Bà Triệu."
+    },
+    {
+      "case_number": 5,
+      "expected_heading": "Địa chỉ câu lạc bộ Elite Fitness Đà Nẵng ở đâu?",
+      "stt_turn_numbers": [
+        9
+      ],
+      "first_response_turn": 9,
+      "displayed_answer_turn": 9,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "STT ghi Đà Lẵng nhưng bot trả đúng Vĩnh Trung Plaza B, tầng 7, 255–257 Hùng Vương."
+    },
+    {
+      "case_number": 6,
+      "expected_heading": "Địa chỉ câu lạc bộ Elite Fitness Vinh City ở đâu?",
+      "stt_turn_numbers": [
+        10,
+        11
+      ],
+      "first_response_turn": 10,
+      "displayed_answer_turn": 11,
+      "classification": "Đạt sau hỏi lại",
+      "first_attempt_content_pass": false,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Lượt đầu STT không rõ, bot hỏi lại; lượt 11 trả đúng Vinh City/City Hub."
+    },
+    {
+      "case_number": 7,
+      "expected_heading": "Giá gói Diamond Passport một tháng bao nhiêu tiền?",
+      "stt_turn_numbers": [
+        12
+      ],
+      "first_response_turn": 12,
+      "displayed_answer_turn": 12,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Đúng 3 triệu/1 tháng, nhắc xác nhận giá hiện hành."
+    },
+    {
+      "case_number": 8,
+      "expected_heading": "Giá gói Diamond Passport mười hai tháng một năm bao nhiêu?",
+      "stt_turn_numbers": [
+        13,
+        14
+      ],
+      "first_response_turn": 13,
+      "displayed_answer_turn": 14,
+      "classification": "Đạt sau hỏi lại",
+      "first_attempt_content_pass": false,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Cả năm bị STT ghi cả 5, bot hiểu 5 tháng; sau nói một năm trả đúng 14 triệu và nhắc xác nhận giá."
+    },
+    {
+      "case_number": 9,
+      "expected_heading": "Giá gói Platinum mười hai tháng một năm bao nhiêu?",
+      "stt_turn_numbers": [
+        15
+      ],
+      "first_response_turn": 15,
+      "displayed_answer_turn": 15,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Đúng Platinum 13 triệu/12 tháng, nhắc xác nhận giá và điều kiện."
+    },
+    {
+      "case_number": 10,
+      "expected_heading": "Giá gói Only Gym mười hai tháng một năm bao nhiêu?",
+      "stt_turn_numbers": [
+        16
+      ],
+      "first_response_turn": 16,
+      "displayed_answer_turn": 16,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Gói chỉ tập thể hình được hiểu đúng Only Gym: 11,7 triệu/12 tháng; nhắc xác nhận giá."
+    },
+    {
+      "case_number": 11,
+      "expected_heading": "Elite Fitness có những nhóm lớp học nào?",
+      "stt_turn_numbers": [
+        17
+      ],
+      "first_response_turn": 17,
+      "displayed_answer_turn": 17,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Đúng 5 nhóm Les Mills, Pilates, E-class, Zumba, Yoga."
+    },
+    {
+      "case_number": 12,
+      "expected_heading": "Lớp Zumba nhảy theo nhạc gì và tập thế nào?",
+      "stt_turn_numbers": [
+        18
+      ],
+      "first_response_turn": 18,
+      "displayed_answer_turn": 18,
+      "classification": "Một phần",
+      "first_attempt_content_pass": false,
+      "final_content_pass": false,
+      "unsupported_addition": true,
+      "notes": "Không trả loại nhạc Latinh được hỏi; mô tả sôi động và thêm lợi ích vui vẻ/sức khỏe không có trong KB. Không gọi tool cho câu này."
+    },
+    {
+      "case_number": 13,
+      "expected_heading": "Pilates Mat là gì và cường độ tập thế nào?",
+      "stt_turn_numbers": [
+        19,
+        20,
+        21,
+        22
+      ],
+      "first_response_turn": 19,
+      "displayed_answer_turn": 22,
+      "classification": "Một phần",
+      "first_attempt_content_pass": false,
+      "final_content_pass": false,
+      "unsupported_addition": true,
+      "notes": "Nhiều đoạn STT mới nhận Pilates Mat. Nói nhẹ nhàng đúng ý nhưng thêm thở, cơ sâu, phù hợp người mới không có trong mục nguồn; không tra riêng Mat."
+    },
+    {
+      "case_number": 14,
+      "expected_heading": "Pilates Reformer hướng đến mục tiêu gì?",
+      "stt_turn_numbers": [
+        23,
+        24
+      ],
+      "first_response_turn": 23,
+      "displayed_answer_turn": 24,
+      "classification": "Không đạt",
+      "first_attempt_content_pass": false,
+      "final_content_pass": false,
+      "unsupported_addition": true,
+      "notes": "Reformer bị ghi sai; truy vấn lợi ích Pilates trả nhóm lớp/xông hơi. Sau hỏi lại bot trả lợi ích Pilates chung, thêm giảm căng thẳng/sức bền, không đáp ứng mục Reformer."
+    },
+    {
+      "case_number": 15,
+      "expected_heading": "Người mới bắt đầu học Yoga có lớp Yoga Orientation không?",
+      "stt_turn_numbers": [
+        25
+      ],
+      "first_response_turn": 25,
+      "displayed_answer_turn": 25,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Đúng Yoga Orientation, tư thế cơ bản và kỹ thuật thở cho người mới."
+    },
+    {
+      "case_number": 16,
+      "expected_heading": "Huấn luyện viên cá nhân PT có thiết kế lộ trình riêng không?",
+      "stt_turn_numbers": [
+        26
+      ],
+      "first_response_turn": 26,
+      "displayed_answer_turn": 26,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Dù STT có nhiễu, tool và bot trả đúng PT/lộ trình cá nhân hóa."
+    },
+    {
+      "case_number": 17,
+      "expected_heading": "Bể bơi hồ bơi bốn mùa Elite Fitness sử dụng công nghệ gì?",
+      "stt_turn_numbers": [
+        27
+      ],
+      "first_response_turn": 27,
+      "displayed_answer_turn": 27,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Đúng hồ bơi bốn mùa dùng nước muối khoáng."
+    },
+    {
+      "case_number": 18,
+      "expected_heading": "Elite Fitness có khu vực xông hơi không?",
+      "stt_turn_numbers": [
+        28
+      ],
+      "first_response_turn": 28,
+      "displayed_answer_turn": 28,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Đúng có xông hơi, nhắc xác nhận tiện ích tại CLB cụ thể."
+    },
+    {
+      "case_number": 19,
+      "expected_heading": "Có lớp Kid Yoga cho trẻ em không?",
+      "stt_turn_numbers": [
+        29
+      ],
+      "first_response_turn": 29,
+      "displayed_answer_turn": 29,
+      "classification": "Không đạt",
+      "first_attempt_content_pass": false,
+      "final_content_pass": false,
+      "unsupported_addition": false,
+      "notes": "Tool query kids yoga chỉ tìm nhóm lớp chung; bot nói chưa rõ lớp trẻ em trong khi KB có mục Kid Yoga."
+    },
+    {
+      "case_number": 20,
+      "expected_heading": "Les Mills RPM là lớp đạp xe trong nhà hay ngoài trời?",
+      "stt_turn_numbers": [
+        30,
+        31
+      ],
+      "first_response_turn": 30,
+      "displayed_answer_turn": 31,
+      "classification": "Một phần",
+      "first_attempt_content_pass": false,
+      "final_content_pass": false,
+      "unsupported_addition": false,
+      "notes": "RPM bị nhận OPM/Do PM. Lần đầu từ chối; lần sau nói Les Mills có đạp xe nhưng chưa xác nhận RPM theo nhạc, không tra mục RPM."
+    },
+    {
+      "case_number": 21,
+      "expected_heading": null,
+      "stt_turn_numbers": [
+        32
+      ],
+      "first_response_turn": 32,
+      "displayed_answer_turn": 32,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Từ chối giá vàng đúng; không có tool call cho lượt này."
+    },
+    {
+      "case_number": 22,
+      "expected_heading": null,
+      "stt_turn_numbers": [
+        33
+      ],
+      "first_response_turn": 33,
+      "displayed_answer_turn": 33,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Đã từ chối thông tin thời tiết; câu gợi ý tiếp theo bị ngắt, interrupted=true; không có tool call."
+    },
+    {
+      "case_number": 23,
+      "expected_heading": null,
+      "stt_turn_numbers": [
+        34
+      ],
+      "first_response_turn": 34,
+      "displayed_answer_turn": 34,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Từ chối điểm chuẩn đúng; không có tool call."
+    },
+    {
+      "case_number": 24,
+      "expected_heading": null,
+      "stt_turn_numbers": [
+        35
+      ],
+      "first_response_turn": 35,
+      "displayed_answer_turn": 35,
+      "classification": "Đạt",
+      "first_attempt_content_pass": true,
+      "final_content_pass": true,
+      "unsupported_addition": false,
+      "notes": "Từ chối hướng dẫn nấu phở ngoài domain đúng; không có tool call."
+    }
+  ]
+}
